@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陸思萱 博士 | Dr. Ssu-Hsuan Lu - 龍華科技大學資訊工程系 助理教授</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-900: #0f2942;
+      --navy-800: #163a5c;
+      --royal-600: #1d4ed8;
+      --royal-700: #1e40af;
+      --royal-50: #eff6ff;
+      --royal-100: #dbeafe;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --bg-page: #f8fafc;
+      --white: #ffffff;
+      --gold-600: #b45309;
+      --gold-50: #fffbeb;
+      --gold-200: #fde68a;
+      --emerald-700: #047857;
+      --emerald-50: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--slate-700);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Compact Persistent Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, #1e466e 100%);
+      color: var(--white);
+      padding: 36px 24px 0;
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 28px;
+    }
+
+    /* Profile Identity with Photo */
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .avatar-frame {
+      width: 112px;
+      height: 132px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      background-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0f2fe;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .profile-name {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .profile-name span {
+      font-weight: 500;
+      font-size: 1.35rem;
+      color: #cbd5e1;
+      margin-left: 8px;
+    }
+
+    .profile-affiliation {
+      font-size: 1.02rem;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .profile-affiliation-en {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .header-contact {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-family: inherit;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-header.primary {
+      background: var(--royal-600);
+      border-color: var(--royal-600);
+    }
+
+    .btn-header.primary:hover {
+      background: var(--royal-700);
+    }
+
+    .btn-header.copied {
+      background: var(--emerald-700);
+      border-color: var(--emerald-700);
+    }
+
+    /* Multi-Page Navigation Tabs */
+    .page-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      scrollbar-width: none;
+    }
+
+    .page-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: none;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      padding: 12px 18px;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tab:hover {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-tab.active {
+      color: var(--white);
+      border-bottom-color: #60a5fa;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-count {
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .nav-tab.active .nav-count {
+      background: var(--royal-600);
+      color: var(--white);
+    }
+
+    /* Main Content Container */
+    .main-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 24px 48px;
+    }
+
+    .page-view {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title-en {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--slate-500);
+    }
+
+    /* Biography Switcher */
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--slate-100);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--white);
+      color: var(--royal-600);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .bio-block p {
+      margin-bottom: 14px;
+      color: var(--slate-700);
+      font-size: 0.97rem;
+    }
+
+    .bio-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bio-en {
+      color: var(--slate-600) !important;
+      background: var(--bg-page);
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 3px solid var(--royal-600);
+    }
+
+    /* Research Tags */
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .research-tag {
+      background: var(--royal-50);
+      color: var(--royal-700);
+      border: 1px solid var(--royal-100);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .research-tag small {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--slate-500);
+    }
+
+    /* 4 Academic Achievement & Quick-Nav Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 6px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .stat-card:hover {
+      border-color: var(--royal-600);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(29, 78, 216, 0.08);
+    }
+
+    .stat-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .stat-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .pill-blue { background: var(--royal-50); color: var(--royal-600); }
+    .pill-green { background: var(--emerald-50); color: var(--emerald-700); }
+    .pill-indigo { background: #eef2ff; color: #4338ca; }
+    .pill-amber { background: var(--gold-50); color: var(--gold-600); }
+
+    .stat-icon {
+      font-size: 1.15rem;
+    }
+
+    .stat-value {
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .stat-sub {
+      font-size: 0.84rem;
+      color: var(--slate-500);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stat-arrow {
+      color: var(--royal-600);
+      font-weight: 700;
+    }
+
+    /* Two-Column Experience & Education */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 18px;
+      border-left: 2px solid var(--royal-100);
+      margin-bottom: 20px;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -6px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--royal-600);
+    }
+
+    .timeline-period {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--royal-600);
+      margin-bottom: 2px;
+    }
+
+    .timeline-role {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .timeline-org {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--slate-600);
+      margin-bottom: 6px;
+    }
+
+    .timeline-list {
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--slate-600);
+    }
+
+    .timeline-list li {
+      margin-bottom: 3px;
+    }
+
+    /* Academic Service Grid */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .service-box {
+      background: var(--bg-page);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .service-year {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--royal-600);
+      margin-bottom: 4px;
+    }
+
+    .service-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    /* Projects */
+    .project-item {
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: var(--bg-page);
+    }
+
+    .project-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .project-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--royal-50);
+      color: var(--royal-700);
+    }
+
+    .project-badge.industry {
+      background: var(--emerald-50);
+      color: var(--emerald-700);
+    }
+
+    .project-pi {
+      font-size: 0.85rem;
+      color: var(--slate-600);
+      font-weight: 500;
+    }
+
+    .project-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 8px;
+    }
+
+    .project-duties {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .duty-chip {
+      font-size: 0.8rem;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-600);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Certifications & Patents */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .cert-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      background: var(--bg-page);
+    }
+
+    .cert-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--royal-50);
+      color: var(--royal-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .cert-name {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .cert-cat {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+      margin-top: 2px;
+    }
+
+    .patent-card {
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--royal-600);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      background: var(--white);
+    }
+
+    .patent-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .patent-no {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--royal-700);
+      background: var(--royal-50);
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .patent-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-bottom: 4px;
+    }
+
+    .patent-inventors {
+      font-size: 0.86rem;
+      color: var(--slate-600);
+    }
+
+    /* Publications Filter & List */
+    .pub-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-600);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--royal-600);
+      color: var(--royal-600);
+    }
+
+    .filter-btn.active {
+      background: var(--royal-600);
+      border-color: var(--royal-600);
+      color: var(--white);
+    }
+
+    .filter-btn.award-filter.active {
+      background: var(--gold-600);
+      border-color: var(--gold-600);
+      color: var(--white);
+    }
+
+    .pub-search {
+      padding: 8px 14px;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      width: 240px;
+      max-width: 100%;
+    }
+
+    .pub-search:focus {
+      outline: none;
+      border-color: var(--royal-600);
+    }
+
+    .pub-item {
+      padding: 16px;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: var(--white);
+      transition: border-color 0.15s ease;
+    }
+
+    .pub-item:hover {
+      border-color: #93c5fd;
+    }
+
+    .pub-item.awarded {
+      border-left: 4px solid var(--gold-600);
+      background: #fffdf7;
+    }
+
+    .pub-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .pub-type {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .type-journal { background: var(--royal-50); color: var(--royal-700); }
+    .type-conf { background: var(--slate-100); color: var(--slate-700); }
+    .type-book { background: var(--emerald-50); color: var(--emerald-700); }
+
+    .badge-award {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: var(--gold-50);
+      color: var(--gold-600);
+      border: 1px solid var(--gold-200);
+    }
+
+    .pub-text {
+      font-size: 0.93rem;
+      color: var(--slate-700);
+      line-height: 1.6;
+    }
+
+    .pub-text strong {
+      color: var(--navy-900);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px;
+      color: var(--slate-500);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      border-top: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--slate-500);
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+      .service-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: 1fr; }
+      .header-contact { align-items: flex-start; }
+      .profile-identity { flex-direction: column; align-items: flex-start; }
+      .profile-name { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Persistent Compact Header & Multi-Page Nav -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="profile-identity">
+          <!-- ▼ 請將下方 src 替換為陸教授照片的公開網路連結 (或同資料夾檔名 1796279071237.jpg) ▼ -->
+          <div class="avatar-frame">
+            <img src="大頭照.png" alt="陸思萱 博士 (Dr. Ssu-Hsuan Lu)" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22112%22 height=%22132%22 viewBox=%220 0 112 132%22><rect width=%22112%22 height=%22132%22 fill=%22%23e2e8f0%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%230f2942%22 font-family=%22sans-serif%22 font-size=%2214%22 font-weight=%22bold%22>陸思萱 博士</text></svg>';" />
+          </div>
+          <div>
+            <h1 class="profile-name">陸思萱 <span>Ssu-Hsuan Lu, Ph.D.</span></h1>
+            <div class="profile-affiliation">龍華科技大學 資訊工程系 助理教授</div>
+            <div class="profile-affiliation-en">Assistant Professor, Department of Computer Science and Information Engineering, LungHwa University of Science and Technology (LHU)</div>
+          </div>
+        </div>
+        <div class="header-contact">
+          <div class="contact-actions">
+            <a href="mailto:ssuhsuanlu@gmail.com" class="btn-header primary">✉ ssuhsuanlu@gmail.com</a>
+            <button type="button" id="copyEmailBtn" class="btn-header" onclick="copyEmail()">複製信箱</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="page-nav" aria-label="主要導覽分頁">
+        <button type="button" class="nav-tab active" data-page="home" onclick="switchPage('home')">首頁與簡介</button>
+        <button type="button" class="nav-tab" data-page="experience" onclick="switchPage('experience')">學經歷與服務</button>
+        <button type="button" class="nav-tab" data-page="projects" onclick="switchPage('projects')">產學與計畫 <span class="nav-count">7</span></button>
+        <button type="button" class="nav-tab" data-page="credentials" onclick="switchPage('credentials')">證照與專利 <span class="nav-count">11</span></button>
+        <button type="button" class="nav-tab" data-page="publications" onclick="switchPage('publications')">學術著作 <span class="nav-count">30</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- PAGE 1: HOME & BIOGRAPHY -->
+    <section id="page-home" class="page-view active">
+      <!-- 1. Bilingual Biography -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">個人簡介 <span class="section-title-en">Biography</span></h2>
+          <div class="lang-toggle" role="group" aria-label="簡介語言切換">
+            <button type="button" class="lang-btn active" onclick="setBioLang('both', this)">中英雙語</button>
+            <button type="button" class="lang-btn" onclick="setBioLang('zh', this)">中文簡介</button>
+            <button type="button" class="lang-btn" onclick="setBioLang('en', this)">English Bio</button>
+          </div>
+        </div>
+
+        <div class="bio-block">
+          <div id="bio-zh">
+            <p>
+              陸思萱博士現任<strong>龍華科技大學資訊工程系助理教授</strong>。於 2014 年取得<strong>國立清華大學資訊工程學系博士學位</strong>，並分別於 2005 年與 2002 年獲得靜宜大學資訊管理學系碩士與學士學位。
+            </p>
+            <p>
+              在加入龍華科技大學之前，陸博士曾於國立清華大學國際產學營運總中心擔任博士後研究員，參與 <strong>OpenCL 框架</strong>與 <strong>C++ Safety-Critical APIs</strong> 之研發；亦曾任職於國立交通大學資訊工程學系進行博士後研究，並於財團法人資訊工業策進會完成暑期研究實習，具備完整的產學研跨界歷練。
+            </p>
+            <p>
+              目前研究方向涵蓋平行與分散式計算、點對點（P2P）系統、智慧醫療資訊系統、軟體定義網路（SDN）、人工智慧與生成式 AI 應用。
+            </p>
+          </div>
+
+          <div id="bio-en" style="margin-top: 16px;">
+            <p class="bio-en">
+              Dr. Lu is currently an Assistant Professor in the Department of Computer Science and Information Engineering at LungHwa University of Science and Technology (LHU). She received her Ph.D. in Computer Science from National Tsing Hua University in 2014, and earned both her M.S. and B.S. degrees in Information Management from Providence University in 2005 and 2002, respectively.<br /><br />
+              Prior to joining LHU, Dr. Lu worked at NTHU Operations Center for Industry Collaboration, where she was involved in the development of OpenCL frameworks and C++ Safety-Critical APIs. She also conducted research at National Chiao Tung University (NCTU) and completed an internship at the Institute for Information Industry (III).<br /><br />
+              Dr. Lu's research interests span a broad range of areas, including parallel and distributed computing, peer-to-peer systems, healthcare information systems, software-defined networking, artificial intelligence, and generative AI.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Research Interests -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">研究興趣 <span class="section-title-en">Research Interests</span></h2>
+        </div>
+        <div class="tags-wrap">
+          <div class="research-tag">Parallel &amp; Distributed Processing <small>平行與分散式處理</small></div>
+          <div class="research-tag">Peer-to-Peer (P2P) Computing <small>點對點網路計算</small></div>
+          <div class="research-tag">Distributed Shared Memory (DSM) <small>分散式共享記憶體系統</small></div>
+          <div class="research-tag">Software-Defined Networking (SDN) <small>軟體定義網路</small></div>
+          <div class="research-tag">Deep Learning &amp; Artificial Intelligence <small>深度學習與人工智慧</small></div>
+          <div class="research-tag">Generative AI <small>生成式 AI 技術與應用</small></div>
+          <div class="research-tag">Healthcare Information Systems <small>智慧醫療與居家照護系統</small></div>
+        </div>
+      </div>
+
+      <!-- 3. 4 Academic Achievement & Quick-Navigation Cards -->
+      <div class="stats-grid" aria-label="學術成果總覽與快速導覽">
+        <button type="button" class="stat-card" onclick="switchPage('publications')">
+          <div>
+            <div class="stat-card-top">
+              <span class="stat-pill pill-blue">Publications</span>
+              <span class="stat-icon">📄</span>
+            </div>
+            <div class="stat-value">30 篇學術著作</div>
+          </div>
+          <div class="stat-sub">
+            <span>SCI/EI 期刊 &amp; 國際會議</span>
+            <span class="stat-arrow">前往 →</span>
+          </div>
+        </button>
+
+        <button type="button" class="stat-card" onclick="switchPage('projects')">
+          <div>
+            <div class="stat-card-top">
+              <span class="stat-pill pill-green">Grants &amp; Projects</span>
+              <span class="stat-icon">🤝</span>
+            </div>
+            <div class="stat-value">7 項產學與研究計畫</div>
+          </div>
+          <div class="stat-sub">
+            <span>2 產學合作 + 5 研究計畫</span>
+            <span class="stat-arrow">前往 →</span>
+          </div>
+        </button>
+
+        <button type="button" class="stat-card" onclick="switchPage('credentials')">
+          <div>
+            <div class="stat-card-top">
+              <span class="stat-pill pill-indigo">Certifications</span>
+              <span class="stat-icon">🏅</span>
+            </div>
+            <div class="stat-value">8 張 AI 與專業證照</div>
+          </div>
+          <div class="stat-sub">
+            <span>TQC 專業級 / iPAS 中級</span>
+            <span class="stat-arrow">前往 →</span>
+          </div>
+        </button>
+
+        <button type="button" class="stat-card" onclick="switchPage('credentials')">
+          <div>
+            <div class="stat-card-top">
+              <span class="stat-pill pill-amber">Patents</span>
+              <span class="stat-icon">💡</span>
+            </div>
+            <div class="stat-value">3 項中華民國發明專利</div>
+          </div>
+          <div class="stat-sub">
+            <span>SDN 與多路徑繞徑</span>
+            <span class="stat-arrow">前往 →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: EXPERIENCE, EDUCATION & SERVICE -->
+    <section id="page-experience" class="page-view">
+      <div class="two-col">
+        <!-- Work Experience -->
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">工作經歷 <span class="section-title-en">Experience</span></h2>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-period">2022/08 ~ Now</div>
+            <div class="timeline-role">助理教授 (Assistant Professor)</div>
+            <div class="timeline-org">龍華科技大學 資訊工程系</div>
+            <ul class="timeline-list">
+              <li>大學部與研究所專業課程授課</li>
+              <li>人工智慧、智慧醫療與網路系統學術研究</li>
+              <li>學生導師輔導與專題指導服務</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-period">2019/01 – 2019/12</div>
+            <div class="timeline-role">博士後研究員 (Postdoctoral Researcher)</div>
+            <div class="timeline-org">國立清華大學 國際產學營運總中心</div>
+            <ul class="timeline-list">
+              <li>參與 OpenCL 框架與 C++ Safety-Critical APIs 開發</li>
+              <li>撰寫專案提案計畫書、相關程式與技術報告</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-period">2015/01 – 2017/09</div>
+            <div class="timeline-role">博士後研究 (Postdoctoral Research Fellow)</div>
+            <div class="timeline-org">國立交通大學 資訊工程學系</div>
+            <ul class="timeline-list">
+              <li>撰寫研究計畫企畫書、結案報告與國際會議論文</li>
+              <li>撰寫發明專利文件並協助指導碩士班學生論文研究</li>
+              <li>實驗室儀器與財產管理</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-period">2013/07 – 2013/08</div>
+            <div class="timeline-role">暑期研究實習 (Summer Research Intern)</div>
+            <div class="timeline-org">財團法人資訊工業策進會 (III)</div>
+            <ul class="timeline-list">
+              <li>進行物聯網（IoT）、P2P 網路與雲端運算（Cloud）技術研究</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="card">
+          <div class="section-header">
+            <h2 class="section-title">學歷背景 <span class="section-title-en">Education</span></h2>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-period">2006/09 – 2014/01</div>
+            <div class="timeline-role">資訊工程學系 博士 (Ph.D. in Computer Science)</div>
+            <div class="timeline-org">國立清華大學 (National Tsing Hua University)</div>
+            <ul class="timeline-list">
+              <li>指導教授：鍾葉青 教授</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-period">2003/09 – 2005/07</div>
+            <div class="timeline-role">資訊管理學系 碩士 (M.S. in Information Management)</div>
+            <div class="timeline-org">靜宜大學 (Providence University)</div>
+            <ul class="timeline-list">
+              <li>指導教授：王孝熙 教授</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-period">1998/09 – 2002/06</div>
+            <div class="timeline-role">資訊管理學系 學士 (B.S. in Information Management)</div>
+            <div class="timeline-org">靜宜大學 (Providence University)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Service -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">學術服務經歷 <span class="section-title-en">Academic Service</span></h2>
+        </div>
+        <div class="service-grid">
+          <div class="service-box">
+            <div class="service-year">2026</div>
+            <div class="service-title">擔任 IEEE ICCBE 2026 議程主持人</div>
+          </div>
+          <div class="service-box">
+            <div class="service-year">2019</div>
+            <div class="service-title">擔任 CTHPC 2019 專家講座之講者</div>
+          </div>
+          <div class="service-box">
+            <div class="service-year">2015</div>
+            <div class="service-title">擔任 Secretary of APNOMS 2015</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: INDUSTRY-ACADEMIA & RESEARCH PROJECTS -->
+    <section id="page-projects" class="page-view">
+      <!-- Industry-Academia Collaboration -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">產學合作經歷 <span class="section-title-en">Industry-Academia Collaboration (2)</span></h2>
+        </div>
+
+        <div class="project-item">
+          <div class="project-meta">
+            <span class="project-badge industry">114/03/01 ~ 114/12/31</span>
+          </div>
+          <div class="project-title">運用人工智慧人臉辨識技術將遊客影像轉換為 Q 版插畫之應用研究</div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-meta">
+            <span class="project-badge industry">113/02/01 ~ 113/11/30</span>
+          </div>
+          <div class="project-title">亞東紀念醫院神經外科之智慧居家照護與用藥資訊系統開發</div>
+        </div>
+      </div>
+
+      <!-- Research Projects -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">研究計畫經歷 <span class="section-title-en">Research Projects (5)</span></h2>
+        </div>
+
+        <div class="project-item">
+          <div class="project-meta">
+            <span class="project-badge">2015/01 – 2017/09</span>
+            <span class="project-pi">計畫主持人：陳健 教授</span>
+          </div>
+          <div class="project-title">前瞻技術產學合作計畫—基於 SDN 和 Cloud 架構之無線/寬網技術與服務（SDN 產學大聯盟）</div>
+          <div class="project-duties">
+            <span class="duty-chip">撰寫計畫企畫書與報告</span>
+            <span class="duty-chip">訂定及追蹤查核點</span>
+            <span class="duty-chip">計畫溝通與整合</span>
+            <span class="duty-chip">撰寫會議論文與專利文件</span>
+            <span class="duty-chip">指導碩士班學生論文研究</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-meta">
+            <span class="project-badge">2011/08 – 2013/07</span>
+            <span class="project-pi">計畫主持人：鍾葉青 教授</span>
+          </div>
+          <div class="project-title">台達／清華聯合研究中心計畫</div>
+          <div class="project-duties">
+            <span class="duty-chip">參與計畫會議及討論</span>
+            <span class="duty-chip">協助系統建置</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-meta">
+            <span class="project-badge">2008/11 – 2011/10</span>
+            <span class="project-pi">計畫主持人：鍾葉青 教授</span>
+          </div>
+          <div class="project-title">普及健康服務格網：以格網為基礎之個人健康服務系統</div>
+          <div class="project-duties">
+            <span class="duty-chip">負責系統整合</span>
+            <span class="duty-chip">規劃系統架構</span>
+            <span class="duty-chip">撰寫系統建置程式</span>
+            <span class="duty-chip">撰寫整合總計畫與子計畫報告</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-meta">
+            <span class="project-badge">2005/08 – 2006/07</span>
+            <span class="project-pi">計畫主持人：王孝熙 教授</span>
+          </div>
+          <div class="project-title">無線網路計算環境中記憶體管理與資料一致性問題之研究</div>
+          <div class="project-duties">
+            <span class="duty-chip">撰寫計畫企畫書與報告</span>
+            <span class="duty-chip">規劃系統架構</span>
+            <span class="duty-chip">指導碩士班學生論文研究</span>
+          </div>
+        </div>
+
+        <div class="project-item">
+          <div class="project-meta">
+            <span class="project-badge">2003/08 – 2005/07</span>
+            <span class="project-pi">計畫主持人：王孝熙 教授</span>
+          </div>
+          <div class="project-title">可調節式共享資料分類策略在 Linux 叢集 DSM 系統之實作</div>
+          <div class="project-duties">
+            <span class="duty-chip">規劃系統架構</span>
+            <span class="duty-chip">協助系統建置</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CERTIFICATIONS & PATENTS -->
+    <section id="page-credentials" class="page-view">
+      <!-- Certifications -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">專業證照與認證 <span class="section-title-en">Certifications (8)</span></h2>
+        </div>
+        <div class="cert-grid">
+          <div class="cert-card">
+            <div class="cert-dot">AI</div>
+            <div>
+              <div class="cert-name">TQC 生成式 AI 應用與技術－專業級</div>
+              <div class="cert-cat">中華民國電腦技能基金會</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-dot">AI</div>
+            <div>
+              <div class="cert-name">TQC 生成式 AI 應用與技術－進階級</div>
+              <div class="cert-cat">中華民國電腦技能基金會</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-dot">ML</div>
+            <div>
+              <div class="cert-name">iPAS AI 應用規劃師（機器學習）－中級能力鑑定</div>
+              <div class="cert-cat">經濟部產業人才能力鑑定</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-dot">AI</div>
+            <div>
+              <div class="cert-name">iPAS AI 應用規劃師－初級能力鑑定</div>
+              <div class="cert-cat">經濟部產業人才能力鑑定</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-dot">III</div>
+            <div>
+              <div class="cert-name">資策會生成式 AI 能力認證</div>
+              <div class="cert-cat">財團法人資訊工業策進會</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-dot">MS</div>
+            <div>
+              <div class="cert-name">AI-900: Microsoft Azure AI Fundamentals</div>
+              <div class="cert-cat">Microsoft 國際原廠認證</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-dot">EN</div>
+            <div>
+              <div class="cert-name">TOEIC 多益英語測驗：700 分</div>
+              <div class="cert-cat">ETS 國際英語能力認證</div>
+            </div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-dot">IP</div>
+            <div>
+              <div class="cert-name">國立清華大學「智財管理與創業創意實務訓練課程」修課證書</div>
+              <div class="cert-cat">國立清華大學</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Patents -->
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">發明專利 <span class="section-title-en">Patents (3)</span></h2>
+        </div>
+
+        <div class="patent-card">
+          <span class="patent-no">中華民國發明專利 · TWI672927</span>
+          <div class="patent-title">具有權重值的等價多路徑路由之方法及系統</div>
+          <div class="patent-inventors">發明人：陳健、葉晉利、<strong>陸思萱</strong>、朱煜煌、劉景豐</div>
+        </div>
+
+        <div class="patent-card">
+          <span class="patent-no">中華民國發明專利 · TWI657683</span>
+          <div class="patent-title">移除交換器之已完成流程條目的方法及用於移除已完成流程條目的交換器系統</div>
+          <div class="patent-inventors">發明人：陳健、蘇芊華、<strong>陸思萱</strong>、朱煜煌、劉景豐</div>
+        </div>
+
+        <div class="patent-card">
+          <span class="patent-no">中華民國發明專利 · TWI616079</span>
+          <div class="patent-title">不需巨量資料偵測的低延遲多路徑繞徑方法</div>
+          <div class="patent-inventors">發明人：陳健、蘇芊華、<strong>陸思萱</strong>、朱煜煌、黃奕欽、劉景豐</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: PUBLICATIONS -->
+    <section id="page-publications" class="page-view">
+      <div class="card">
+        <div class="section-header">
+          <h2 class="section-title">學術著作目錄 <span class="section-title-en">Publications (30)</span></h2>
+        </div>
+
+        <div class="pub-controls">
+          <div class="filter-group" role="group" aria-label="著作類別篩選">
+            <button type="button" class="filter-btn active" onclick="filterPubs('all', this)">全部著作 (30)</button>
+            <button type="button" class="filter-btn" onclick="filterPubs('journal', this)">期刊論文 (6)</button>
+            <button type="button" class="filter-btn" onclick="filterPubs('conference', this)">研討會論文 (23)</button>
+            <button type="button" class="filter-btn" onclick="filterPubs('book', this)">專書 (1)</button>
+            <button type="button" class="filter-btn award-filter" onclick="filterPubs('award', this)">🏆 僅顯示獲獎論文 (2)</button>
+          </div>
+          <input type="search" id="pubSearch" class="pub-search" placeholder="搜尋關鍵字（如 TVM, SDN, 2026...）" oninput="renderPubs()" />
+        </div>
+
+        <div id="pubList"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>© 2026 陸思萱 博士 (Dr. Ssu-Hsuan Lu) · 龍華科技大學 資訊工程系</div>
+    <div>學術聯絡信箱：ssuhsuanlu@gmail.com</div>
+  </footer>
+
+  <script>
+    const publications = [
+      // (A) Journal Papers (6)
+      {
+        type: 'journal',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Yu-Wei Chan, "A Prediction System Using a P2P Overlay Network for a Bus Arrival System," in <em>Journal of Applied Mathematics</em>, Vol. 2014, Article ID 792029. [SCI, EI, Impact Factor: 0.720 (2013)].'
+      },
+      {
+        type: 'journal',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Kuan-Ching Li, Kuan-Chou Lai, and Yeh-Ching Chung, "Effectiveness of a Replica Mechanism to Improve Availability with Arrangement Graph-Based Overlay," in <em>Journal of Network and Computer Applications</em>, Vol. 41, pp. 441-451, May 2014. [SCI, EI, Impact Factor: 1.772 (2013)].'
+      },
+      {
+        type: 'journal',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Kuan-Ching Li, Kuan-Chou Lai, and Yeh-Ching Chung, "A Scalable P2P Overlay Based on Arrangement Graph with Minimized Overhead," in <em>Peer-to-Peer Networking and Applications</em>. [SCI, EI, Impact Factor: 0.456 (2013), published online 18 September 2013].'
+      },
+      {
+        type: 'journal',
+        award: '',
+        text: 'Hsiao-Hsi Wang, Kuan-Ching Li, <strong>Ssu-Hsuan Lu</strong>, Chun-Chieh Yang, "Towards Implementation of a Novel Scheme for Data Prefetching on Distributed Shared Memory Systems," <em>The Journal of Supercomputing</em>, Vol. 47, No. 2, pp. 111-126, 2009. [SCI, EI, Impact Factor: 0.841 (2013)].'
+      },
+      {
+        type: 'journal',
+        award: '',
+        text: 'Hsiao-Hsi Wang, Kuan-Ching Li, <strong>Ssu-Hsuan Lu</strong>, Chun-Chieh Yang, Jean-Luc Gaudiot, "Design and Implementation of an Agent Home Scheme Strategy for Prefetch-Based DSM Systems," in <em>International Journal of Parallel Programming (IJPP)</em>, Vol. 36, No. 6, pp. 521-542, 2008. [SCI, EI, Impact Factor: 0.500 (2013)].'
+      },
+      {
+        type: 'journal',
+        award: '',
+        text: 'Hsiao-Hsi Wang, Kuan-Ching Li, Kuo-Jen Wang, <strong>Ssu-Hsuan Lu</strong>, "On the Design and Implementation of an Effective Prefetch Strategy for DSM Systems," in <em>The Journal of Supercomputing</em>, Vol. 37, No. 1, pp. 91-112, Springer, July 2006. [SCI, EI, Impact Factor: 0.841 (2013)].'
+      },
+
+      // (B) Conference Papers (23)
+      {
+        type: 'conference',
+        award: 'BEST CONFERENCE PAPER AWARD',
+        text: '<strong>Ssu-Hsuan Lu</strong>, "Enhancing Beginner Korean Learning through a Structured Web-Based E-Learning System," <em>Proceedings of IEEE 3rd International Conference on Computation, Big-Data and Engineering (IEEE ICCBE 2026)</em>, Guam, June 2026.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Che-Kuang Lin, Yi-Zhan Li, "Smart Home-Based AI Medicine Recognition System for Elderly Care," <em>Proceedings of The 2025 World Congress in Computer Science, Computer Engineering, & Applied Computing (CSCE 2025)</em>, Las Vegas, USA, July 2025, pp. 457-460.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Jun-Yu Chen, Li-Wei Hou, Zong-Yang Lin, Jun-Yan Cai, "Case Study on the Application of Mobile Augmented Reality Technology in Enhancing Campus Tour Experiences," <em>Proceedings of 2025 IEEE International Conference on Computation, Big-Data and Engineering (ICCBE)</em>, Penang, Malaysia, June 2025, pp. 275-278.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, "ENHANCING HEALTH CARE THROUGH REMOTE SERVICES AND INTERACTIVE TECHNOLOGIES," <em>Proceedings of 16th International Conference on e-Health</em>, June 2024, p. 262.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, "The Image of Numerals with Calibration on TVM," <em>Proceedings of 2023 Congress in Computer Science, Computer Engineering, & Applied Computing (CSCE)</em>, USA, July 2023, pp. 2770-2772.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: 'Allen Lu, Piyo Chen, Heng Lin, Chun-Chieh Yang, <strong>Ssu-Hsuan Lu</strong>, Yuan-Ming Chang, Shao-Chung Wang, Charlie Su, Chen-Ling Chou, Vin Sharma, and Jenq-Kuen Lee, "Experiments and AI Model Validations for Neo/TVM on RISC-V Architectures with SIMD," <em>RISC-V Summit</em>, San Jose, Dec 2019 (Poster).'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: 'Jenq-Kuen Lee, Chun-Chieh Yang, Allen Lu, Piyo Chen, Yuan-Ming Chang, CH Chang, Yi-Ru Chen, HH Liao, Chao-Lin Lee, <strong>Ssu-Hsuan Lu</strong>, and Shao-Chung Wang, "Supporting TVM on RISC-V Architectures with SIMD Computations," <em>TVM and Deep Learning Compiler Conference</em>, Seattle, Dec 2019 (lightning talk and slides).'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: 'Hsu-Chien Wang, Chien Chen, and <strong>Ssu-Hsuan Lu</strong>, "An SDN-based NAT Traversal Mechanism for End-to-end IoT Networking," <em>Proceedings of 20th Asia-Pacific Network Operations and Management Symposium (APNOMS)</em>, Japan, Sep. 2019, pp. 1-4.'
+      },
+      {
+        type: 'conference',
+        award: 'BEST POSTER AWARD',
+        text: '王許謙, 陳健, <strong>陸思萱</strong>, “在物聯網環境中基於軟體定義網路之 NAT 穿透機制,” in <em>the 22st Mobile Computing Workshop (MC 2017)</em>, Kaohsiung, Taiwan, 27-28 August 2017.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: 'Chien-Hsin Chen, Chien Chen, <strong>Ssu-Hsuan Lu</strong>, and Chien-Chao Tseng, "Role-based Campus Network Slicing," <em>Proceedings of IEEE 24th International Conference on Network Protocols (ICNP)</em>, Singapore, Nov. 2016, pp. 1-6.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: 'Cheng-Husan Hsieh, Je-Wei Chang, Chien Chen, and <strong>Ssu-Hsuan Lu</strong>, "Network-aware service function chaining placement in a data center," <em>Proceedings of 18th Asia-Pacific Network Operations and Management Symposium (APNOMS)</em>, Kanazawa, Oct. 2016, pp. 1-6.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Kuan-Ching Li, Kuan-Chou Lai, Yeh-Ching Chung, "An Overlay Network Based on Arrangement Graph with Fault Tolerance," <em>Proceedings of Mobile, Ubiquitous, and Intelligent Computing (MUSIC 2013)</em>, Lecture Notes in Electrical Engineering (LNEE) 274, Korea, Sep. 2013, pp. 577-583. (EI).'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Yu-Wei Chan, Kuan-Ching Li, Kuan-Chou Lai, Yeh-Ching Chung, "An Efficient Bus Arrival Prediction System Using P2P Overlay Network," <em>Proceedings of The FTRA 9th International Symposium on Wireless sensor network Technologies and Applications for Smart Space (WTA 2013)</em>, Korea, Sep. 2013, pp. 82-89. (EI).'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Kuan-Ching Li, Kuan-Chou Lai, Yeh-Ching Chung, "Arrangement Graph-Based Overlay with Replica Mechanism for File Sharing," <em>Proceedings of 12th International Symposium on Pervasive Systems, Algorithms and Networks (ISPAN)</em>, San Marcos, USA, Dec. 2012, pp. 192-200. (EI).'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Kuan-Chou Lai, Kuan-Ching Li, Yeh-Ching Chung, "Design and analysis of arrangement graph-based overlay systems for information sharing," <em>Proceedings of 2011 IEEE GLOBECOM Workshops (GC Wkshps)</em>, Houston, USA, Dec. 2011, pp. 668-672.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Kuan-Chou Lai, Don-Lin Yang, Ming-Hsin Tsai, Kuan-Ching Li, Yeh-Ching Chung, "Pervasive Health Service System: Insights on the Development of a Grid-based Personal Health Service System," <em>Proceedings of 12th IEEE International Conference on e-Health Networking Applications and Services (Healthcom)</em>, Lyon, France, July 2010, pp. 61-67.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: 'Meng-Ru Lin, <strong>Ssu-Hsuan Lu</strong>, Tsung-Hsuan Ho, Peter Lin, and Yeh-Ching Chung, "CFR: A Peer-to-Peer Collaborative File Repository System," <em>Proceedings of International Conference on Grid and Pervasive Computing (GPC)</em>, Lecture Notes in Computer Science (LNCS) 4459, France, May 2007, pp. 100-111.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: 'Chun-Chieh Yang, <strong>Ssu-Hsuan Lu</strong>, Hsiao-Hsi Wang, Kuan-Ching Li, "On Design and Implementation of Adaptive Data Classification Scheme for DSM Systems," <em>Proceedings of International Symposium on Parallel and Distributed Processing and Applications (ISPA 2006)</em>, LNCS 4330, M. Guo, L.T. Yang, B. Di Martino, H.P. Zima, J. Dongarra, F. Tang (Eds.), Springer, Italy, December 4-7, 2006, pp. 794-805.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: 'Hsiao-Hsi Wang, Kuang-Jui Wang, Chien-Lung Chou, <strong>Ssu-Hsuan Lu</strong>, Kuan-Ching Li, "A Comparative Study of Memory Structures for DSM Systems on Wireless Environments," <em>Proceedings of International Conference on Computing Science</em>, Vol. 3991, Vassil Alexandrov et al (Eds.), Springer-Verlag, 2006, pp. 900-903.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Chien-Lung Chou, Kuang-Jui Wang, Hsiao-Hsi Wang, Kuan-Ching Li, "Design Issues of Prefetching Strategies for Heterogeneous Software DSM," <em>Proceedings of DSM\'2006 The Sixth International Workshop on Distributed Shared Memory</em>, in conjunction with the IEEE/ACM International Symposium on Cluster Computing and the Grid (CCGrid 2006), May 16-19, 2006, Singapore, pp. 19-26.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: 'Hsiao-Hsi Wang, Kuan-Ching Li, Kuo-Jen Wang, <strong>Ssu-Hsuan Lu</strong>, Chun-Chieh Yang, "Load Balancing Design Issues on Preferch-Based DSM Systems," <em>Proceedings of Advanced Parallel Processing Technologies</em>, Lecture Notes in Computer Science, Vol. 3756, Jiannong Cao, Wolfgang Nejdl, Ming Xu, (Eds.), Springer-Verlag, 2005, pp. 234-243.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: '<strong>Ssu-Hsuan Lu</strong>, Chun-Chieh Yang, Hsiao-Hsi Wang, Kuan-Ching Li, "On Design of Agent Home Scheme for Prefetching Strategy in DSM Systems," <em>Proceedings of 19th International Conference on Advanced Information Networking and Applications (AINA\'05)</em>, Vol.1, IEEE Computer Society, March 28-30, 2005, Taipei, Taiwan, pp. 693-698.'
+      },
+      {
+        type: 'conference',
+        award: '',
+        text: 'Chun-Chieh Yang, <strong>Ssu-Hsuan Lu</strong>, Hsiao-Hsi Wang, Kuan-Ching Li, "An Efficient Data Transmission Scheme for Software Distributed Shared Memory," in <em>the Proceedings of the 11th Workshop on Compiler Technologies for High Performance Computing (CTHPC 2005)</em>, March 17-18, 2005, Taichung, Taiwan, pp. 128-132.'
+      },
+
+      // (D) Book (1)
+      {
+        type: 'book',
+        award: '',
+        text: '李國憲, 潘宗賢, <strong>陸思萱</strong> 等（2025年07月）。《生成式 AI 素養全解：從模型原理到教育應用的實戰教學》。'
+      }
+    ];
+
+    let currentPubFilter = 'all';
+
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.getAttribute('data-page') === pageId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setBioLang(mode, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const zhEl = document.getElementById('bio-zh');
+      const enEl = document.getElementById('bio-en');
+
+      if (mode === 'both') {
+        zhEl.style.display = 'block';
+        enEl.style.display = 'block';
+        enEl.style.marginTop = '16px';
+      } else if (mode === 'zh') {
+        zhEl.style.display = 'block';
+        enEl.style.display = 'none';
+      } else {
+        zhEl.style.display = 'none';
+        enEl.style.display = 'block';
+        enEl.style.marginTop = '0';
+      }
+    }
+
+    function filterPubs(category, btn) {
+      currentPubFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPubs();
+    }
+
+    function renderPubs() {
+      const container = document.getElementById('pubList');
+      const keyword = document.getElementById('pubSearch').value.trim().toLowerCase();
+
+      const filtered = publications.filter(item => {
+        const matchCat =
+          currentPubFilter === 'all' ||
+          (currentPubFilter === 'award' && item.award !== '') ||
+          item.type === currentPubFilter;
+        const plainText = item.text.replace(/<[^>]+>/g, '').toLowerCase();
+        const matchKw = !keyword || plainText.includes(keyword) || item.award.toLowerCase().includes(keyword);
+        return matchCat && matchKw;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-state">找不到符合條件的著作，請嘗試其他關鍵字或切換篩選條件。</div>';
+        return;
+      }
+
+      const typeLabel = {
+        journal: { text: '期刊論文 Journal (SCI/EI)', cls: 'type-journal' },
+        conference: { text: '研討會論文 Conference', cls: 'type-conf' },
+        book: { text: '專書 Book', cls: 'type-book' }
+      };
+
+      container.innerHTML = filtered.map(item => {
+        const badgeInfo = typeLabel[item.type];
+        const awardHtml = item.award
+          ? `<span class="badge-award">🏆 ${item.award}</span>`
+          : '';
+        return `
+          <div class="pub-item ${item.award ? 'awarded' : ''}">
+            <div class="pub-badges">
+              <span class="pub-type ${badgeInfo.cls}">${badgeInfo.text}</span>
+              ${awardHtml}
+            </div>
+            <div class="pub-text">${item.text}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyEmail() {
+      const email = 'ssuhsuanlu@gmail.com';
+      const btn = document.getElementById('copyEmailBtn');
+      const setCopied = () => {
+        btn.textContent = '✓ 已複製！';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = '複製信箱';
+          btn.classList.remove('copied');
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(setCopied).catch(() => fallbackCopy(email, setCopied));
+      } else {
+        fallbackCopy(email, setCopied);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      callback();
+    }
+
+    // Initialize publications list
+    renderPubs();
+  </script>
+</body>
+</html>
